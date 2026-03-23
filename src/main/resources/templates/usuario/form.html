@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${usuario.id == null ? 'Nuevo Usuario' : 'Editar Usuario'}">Usuario</title>
+
+  <link rel="stylesheet" th:href="@{/css/header.css}">
+  <link rel="stylesheet" th:href="@{/css/content.css}">
+  <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="top">
+    <h1 th:text="${usuario.id == null ? '➕ Nuevo Usuario' : '✏️ Editar Usuario'}"></h1>
+
+    <div style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn" th:href="@{/safebox}">Volver</a>
+
+      <form th:action="@{/logout}" method="post" class="inline">
+        <button type="submit" class="linklike">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="user-info">
+    Usuario: <span th:text="${#authentication.name}"></span>
+  </div>
+</header>
+
+<div class="page-content">
+  <div class="card" style="max-width: 820px; margin: 0 auto;">
+
+    <div th:if="${param.ok}" class="msg">
+      ✅ Operación realizada con éxito.
+    </div>
+
+    <form th:object="${usuario}"
+          th:action="@{${usuario.id} == null ? '/safebox' : '/safebox/' + ${usuario.id}}"
+          method="post">
+
+      <input type="hidden" th:field="*{id}"/>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Nombre Completo</label>
+        <input type="text" th:field="*{nombreCompleto}" placeholder="Ingrese nombre y apellidos">
+        <div class="msg error" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}"></div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Correo Electrónico</label>
+        <input type="email" th:field="*{email}" placeholder="ejemplo@correo.com">
+        <div class="msg error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Contraseña</label>
+        <input type="password" th:field="*{password}"
+               th:attr="placeholder=${usuario.id == null ?
+                        'Ingrese una contraseña' :
+                        '(Dejar en blanco para no cambiar)'}">
+        <div class="msg error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Rol</label>
+        <select th:field="*{rol.id}">
+          <option value="">Seleccione un rol</option>
+          <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"></option>
+        </select>
+        <div class="msg error" th:if="${#fields.hasErrors('rol')}" th:errors="*{rol}"></div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Estado</label>
+        <select th:field="*{enabled}">
+          <option th:value="true">Habilitado</option>
+          <option th:value="false">Deshabilitado</option>
+        </select>
+      </div>
+
+      <div th:if="${#fields.hasGlobalErrors()}" class="msg error">
+        <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+      </div>
+
+      <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem;">
+        <button type="submit" class="btn primary" style="border:0; cursor:pointer;">Guardar</button>
+        <a class="btn" th:href="@{/safebox}">Cancelar</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<footer class="main-footer">
+  SafeBox • Formulario de usuario
+</footer>
+
+</body>
+</html>

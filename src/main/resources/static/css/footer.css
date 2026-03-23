@@ -1,0 +1,20 @@
+footer.main-footer{
+  margin-top: 2.5rem;
+  padding: 1rem 2rem;
+  border-top: 1px solid #e5e7eb;
+  background-color: rgba(249,250,251,.8);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+footer.main-footer a{
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer.main-footer a:hover{
+  text-decoration: underline;
+}

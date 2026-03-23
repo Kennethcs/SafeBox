@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuarios - SafeBox</title>
+
+  <link rel="stylesheet" th:href="@{/css/header.css}">
+  <link rel="stylesheet" th:href="@{/css/content.css}">
+  <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="top">
+    <h1>👥 Gestión de Usuarios</h1>
+
+    <div style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn primary" th:href="@{/safebox/nuevo}">+ Nuevo Usuario</a>
+
+      <form th:action="@{/logout}" method="post" class="inline">
+        <button type="submit" class="linklike">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="user-info">
+    Usuario: <span th:text="${#authentication.name}"></span>
+  </div>
+</header>
+
+<div class="page-content">
+  <div class="card">
+    <div style="margin-bottom: .5rem; color:#64748b;">
+      Administración básica de usuarios, roles y estado.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre Completo</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Habilitado</th>
+          <th>Fecha Creación</th>
+          <th>Fecha Actualización</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr th:each="u : ${usuarios}">
+          <td th:text="${u.id}"></td>
+          <td th:text="${u.nombreCompleto}"></td>
+          <td th:text="${u.email}"></td>
+          <td th:text="${u.rol.nombre}"></td>
+          <td th:text="${u.enabled ? 'Sí' : 'No'}"></td>
+          <td th:text="${#temporals.format(u.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></td>
+          <td th:text="${#temporals.format(u.fechaActualizacion, 'dd/MM/yyyy HH:mm')}"></td>
+          <td>
+            <a class="btn" th:href="@{/safebox/{id}/editar(id=${u.id})}">Editar</a>
+            <form th:action="@{/safebox/{id}/eliminar(id=${u.id})}" method="post" class="inline">
+              <button type="submit" class="linklike">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(usuarios)}">
+          <td colspan="8">No hay usuarios registrados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="main-footer">
+  SafeBox • Administración
+</footer>
+
+</body>
+</html>

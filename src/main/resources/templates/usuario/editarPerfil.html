@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Perfil - SafeBox</title>
+
+  <link rel="stylesheet" th:href="@{/css/header.css}">
+  <link rel="stylesheet" th:href="@{/css/content.css}">
+  <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="top">
+    <h1>✏️ Editar Perfil</h1>
+
+    <div style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn" th:href="@{/perfil}">Volver</a>
+
+      <form th:action="@{/logout}" method="post" class="inline">
+        <button type="submit" class="linklike">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="user-info">
+    Usuario: <span th:text="${#authentication.name}"></span>
+  </div>
+</header>
+
+<div class="page-content">
+  <div class="card" style="max-width: 820px; margin: 0 auto;">
+    <form th:object="${usuario}" th:action="@{/perfil/guardar}" method="post">
+      <input type="hidden" th:field="*{id}"/>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Nombre Completo</label>
+        <input type="text" th:field="*{nombreCompleto}">
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Correo Electrónico</label>
+        <input type="email" th:field="*{email}">
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Contraseña</label>
+        <input type="password" th:field="*{password}" placeholder="Dejar en blanco para mantener la actual">
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Estado</label>
+        <select th:field="*{enabled}">
+          <option th:value="true">Habilitado</option>
+          <option th:value="false">Deshabilitado</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+        <button type="submit" class="btn primary" style="border:0; cursor:pointer;">Guardar Cambios</button>
+        <a class="btn" th:href="@{/perfil}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="main-footer">
+  SafeBox • Edición de perfil
+</footer>
+
+</body>
+</html>

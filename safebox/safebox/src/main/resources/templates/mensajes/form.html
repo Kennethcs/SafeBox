@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${mensaje.id == null ? 'Nuevo Mensaje' : 'Editar Mensaje'}"></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="text-center mb-4" th:text="${mensaje.id == null ? '📩 Crear Mensaje' : '✏️ Editar Mensaje'}"></h2>
+
+    <!-- Formulario para CREAR -->
+    <form th:if="${mensaje.id == null}" th:action="@{/mensajes}" th:object="${mensaje}" method="post" class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label">Título:</label>
+            <input type="text" th:field="*{titulo}" class="form-control" placeholder="Ingrese el título del mensaje">
+            <div class="text-danger" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contenido:</label>
+            <textarea th:field="*{contenido}" class="form-control" rows="4" placeholder="Escriba el contenido del mensaje"></textarea>
+            <div class="text-danger" th:if="${#fields.hasErrors('contenido')}" th:errors="*{contenido}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Usuario:</label>
+            <select th:field="*{usuario}" class="form-select">
+                <option value="">Seleccione un usuario</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombreCompleto}"></option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('usuario')}" th:errors="*{usuario}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar Mensaje</button>
+        <a th:href="@{/mensajes}" class="btn btn-secondary">Volver</a>
+    </form>
+
+    <!-- Formulario para EDITAR -->
+    <form th:if="${mensaje.id != null}" th:action="@{'/mensajes/' + ${mensaje.id}}" th:object="${mensaje}" method="post" class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label">Título:</label>
+            <input type="text" th:field="*{titulo}" class="form-control">
+            <div class="text-danger" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contenido:</label>
+            <textarea th:field="*{contenido}" class="form-control" rows="4"></textarea>
+            <div class="text-danger" th:if="${#fields.hasErrors('contenido')}" th:errors="*{contenido}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Usuario:</label>
+            <select th:field="*{usuario}" class="form-select">
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombreCompleto}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Actualizar Mensaje</button>
+        <a th:href="@{/mensajes}" class="btn btn-secondary">Volver</a>
+    </form>
+</div>
+</body>
+</html>

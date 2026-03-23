@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Perfil - SafeBox</title>
+
+  <link rel="stylesheet" th:href="@{/css/header.css}">
+  <link rel="stylesheet" th:href="@{/css/content.css}">
+  <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="top">
+    <h1>👤 Mi Perfil</h1>
+
+    <div style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn" th:href="@{/mensajes}">Volver</a>
+
+      <form th:action="@{/logout}" method="post" class="inline">
+        <button type="submit" class="linklike">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="user-info">
+    Usuario: <span th:text="${#authentication.name}"></span>
+  </div>
+</header>
+
+<div class="page-content">
+  <div class="card" style="max-width: 820px; margin: 0 auto;">
+    <h2 style="margin-top:0;">Información del perfil</h2>
+    <div style="color:#64748b; margin-top:.25rem;">Datos asociados a la cuenta.</div>
+
+    <div style="margin-top: 1rem;">
+      <table>
+        <tbody>
+          <tr>
+            <th>Nombre completo</th>
+            <td th:text="${usuario.nombreCompleto}"></td>
+          </tr>
+          <tr>
+            <th>Correo electrónico</th>
+            <td th:text="${usuario.email}"></td>
+          </tr>
+          <tr>
+            <th>Rol</th>
+            <td th:text="${usuario.rol.nombre}"></td>
+          </tr>
+          <tr>
+            <th>Estado</th>
+            <td th:text="${usuario.enabled ? 'Habilitado' : 'Deshabilitado'}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem;">
+      <a class="btn primary" th:href="@{/perfil/editar}">Editar Perfil</a>
+      <a class="btn" th:href="@{/mensajes}">Volver a Mensajes</a>
+    </div>
+  </div>
+</div>
+
+<footer class="main-footer">
+  SafeBox • Gestión de perfil
+</footer>
+
+</body>
+</html>

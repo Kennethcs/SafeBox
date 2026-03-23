@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Mensajes - SafeBox</title>
+
+  <link rel="stylesheet" th:href="@{/css/header.css}">
+  <link rel="stylesheet" th:href="@{/css/content.css}">
+  <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="top">
+    <h1>📩 Mensajes</h1>
+
+    <div style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn" th:href="@{/perfil}">Mi Perfil</a>
+
+      <form th:action="@{/logout}" method="post" class="inline">
+        <button type="submit" class="linklike">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="user-info">
+    Usuario: <span th:text="${#authentication.name}"></span>
+  </div>
+</header>
+
+<div class="page-content">
+
+  <div th:if="${msg}" class="msg" th:text="${msg}"></div>
+
+  <div class="card">
+    <div style="display:flex; justify-content: space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0;">Lista de Mensajes</h2>
+        <div style="color:#64748b; margin-top:.25rem;">Mensajes almacenados y cifrados en SafeBox.</div>
+      </div>
+
+      <a class="btn primary" th:href="@{/mensajes/nuevo}">+ Nuevo Mensaje</a>
+    </div>
+
+    <div style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Contenido</th>
+            <th>Usuario (Autor)</th>
+            <th>Fecha Creación</th>
+            <th>Fecha Actualización</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr th:each="m : ${mensajes}">
+            <td th:text="${m.id}"></td>
+            <td th:text="${m.titulo}"></td>
+            <td th:text="${m.contenido}"></td>
+            <td th:text="${m.usuario.nombreCompleto}"></td>
+            <td th:text="${#dates.format(m.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${#dates.format(m.fechaActualizacion, 'dd/MM/yyyy HH:mm')}"></td>
+            <td>
+              <a class="btn" th:href="@{/mensajes/{id}/editar(id=${m.id})}">Editar</a>
+
+              <form th:action="@{/mensajes/{id}/eliminar(id=${m.id})}" method="post" class="inline">
+                <button type="submit" class="linklike">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr th:if="${#lists.isEmpty(mensajes)}">
+            <td colspan="7">No hay mensajes registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<footer class="main-footer">
+  SafeBox • Mensajes cifrados con AES-GCM
+</footer>
+
+</body>
+</html>

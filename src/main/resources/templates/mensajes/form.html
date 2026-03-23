@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${mensaje.id == null ? 'Nuevo Mensaje' : 'Editar Mensaje'}"></title>
+
+  <link rel="stylesheet" th:href="@{/css/header.css}">
+  <link rel="stylesheet" th:href="@{/css/content.css}">
+  <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="top">
+    <h1 th:text="${mensaje.id == null ? '📩 Crear Mensaje' : '✏️ Editar Mensaje'}"></h1>
+
+    <div style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn" th:href="@{/mensajes}">Volver</a>
+
+      <form th:action="@{/logout}" method="post" class="inline">
+        <button type="submit" class="linklike">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="user-info">
+    Usuario: <span th:text="${#authentication.name}"></span>
+  </div>
+</header>
+
+<div class="page-content">
+  <div class="card" style="max-width: 820px; margin: 0 auto;">
+
+    <!-- CREAR -->
+    <form th:if="${mensaje.id == null}"
+          th:action="@{/mensajes}"
+          th:object="${mensaje}"
+          method="post">
+
+      <div style="margin-bottom: 1rem;">
+        <label>Título</label>
+        <input type="text" th:field="*{titulo}" placeholder="Ingrese el título del mensaje">
+        <div class="msg error" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Contenido</label>
+        <textarea th:field="*{contenido}" rows="5" placeholder="Escriba el contenido del mensaje"></textarea>
+        <div class="msg error" th:if="${#fields.hasErrors('contenido')}" th:errors="*{contenido}"></div>
+      </div>
+
+      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+        <button type="submit" class="btn primary" style="border:0; cursor:pointer;">Guardar</button>
+        <a class="btn" th:href="@{/mensajes}">Cancelar</a>
+      </div>
+    </form>
+
+    <!-- EDITAR -->
+    <form th:if="${mensaje.id != null}"
+          th:action="@{'/mensajes/' + ${mensaje.id}}"
+          th:object="${mensaje}"
+          method="post">
+
+      <div style="margin-bottom: 1rem;">
+        <label>Título</label>
+        <input type="text" th:field="*{titulo}">
+        <div class="msg error" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label>Contenido</label>
+        <textarea th:field="*{contenido}" rows="5"></textarea>
+        <div class="msg error" th:if="${#fields.hasErrors('contenido')}" th:errors="*{contenido}"></div>
+      </div>
+
+      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+        <button type="submit" class="btn primary" style="border:0; cursor:pointer;">Actualizar</button>
+        <a class="btn" th:href="@{/mensajes}">Cancelar</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<footer class="main-footer">
+  SafeBox • Formularios claros y consistentes
+</footer>
+
+</body>
+</html>
